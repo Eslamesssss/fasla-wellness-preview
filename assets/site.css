@@ -2,41 +2,58 @@
 
 :root {
   color-scheme: light;
-  --surface: #f4f5ef;
-  --paper: #fbf9f4;
-  --soft: #e9eee7;
-  --green: #e2ede5;
-  --ink: #24322e;
-  --muted: #485752;
-  --line: #cdd9cf;
-  --accent: #554667;
+  /* Brand palette: Serene Mint #BCDEDD, Healing Teal #8AB9BF, Warm Plum #805489,
+     Deep Violet #564A70, Midnight #342840, on the kit's warm blush ground. */
+  --surface: #f6f1ef;
+  --paper: #fbf8f6;
+  --soft: #efe7ee;
+  --green: #e7f2f1;
+  --ink: #342840;
+  --muted: #5e5470;
+  --line: #e4dae2;
+  --accent: #564a70;
   --on-accent: #fff;
-  --focus: #00736d;
-  --feature: #e5eee7;
-  --on-feature: #22342e;
+  --focus: #805489;
+  --feature: #eaf3f2;
+  --on-feature: #342840;
+  --deep: #ece3ee;
+  --on-deep: #342840;
+  --deep-focus: #805489;
   --gutter: clamp(20px, 5.2vw, 96px);
-  --heading: "Playfair Display", Georgia, serif;
-  --body: Inter, system-ui, sans-serif;
+  /* Headings: Readex Pro, one friendly family for Latin and Arabic with soft
+     terminals, so both languages feel warm and approachable rather than luxurious.
+     Text: IBM Plex Sans / IBM Plex Sans Arabic. The FASLA wordmark keeps its serif.
+     Bundled Inter/Playfair/Noto stay as offline fallbacks. */
+  --heading: "Readex Pro", Inter, system-ui, sans-serif;
+  --body: "IBM Plex Sans", Inter, system-ui, sans-serif;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --surface: #101e2a;
-  --paper: #162834;
-  --soft: #203743;
-  --green: #19363e;
-  --ink: #f8f3f3;
-  --muted: #cddadc;
-  --line: #4b6372;
-  --accent: #e5d7e9;
-  --on-accent: #241831;
-  --focus: #e1c1f1;
-  --feature: #20182e;
-  --on-feature: #fbf4f8;
+  --surface: #2a2236;
+  --paper: #30283d;
+  --soft: #3b3249;
+  --green: #2c3240;
+  --ink: #f3eef4;
+  --muted: #c6bccf;
+  --line: #4b4159;
+  --accent: #bcdedd;
+  --on-accent: #342840;
+  --focus: #bcdedd;
+  --feature: #30283d;
+  --on-feature: #f3eef4;
+  --deep: #3d3150;
+  --on-deep: #f3eef4;
+  --deep-focus: #bcdedd;
 }
+/* Arabic: Rubik for headings and text. Its rounded corners make it the softest
+   of the clean Arabic sans faces, and its bold weights stay calm.
+   The bundled Noto faces stay as offline fallbacks. Arabic runs ~6% larger with
+   a looser line height. */
 [dir="rtl"] {
-  --heading: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, serif;
-  --body: "Noto Sans Arabic", Tahoma, sans-serif;
+  --heading: "Rubik", "Noto Sans Arabic", Tahoma, sans-serif;
+  --body: "Rubik", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
 }
+[dir="rtl"] body { font-size: 1.0625rem; line-height: 1.8; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { margin: 0; background: var(--surface); color: var(--ink); font: 400 1rem/1.72 var(--body); }
@@ -52,7 +69,6 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 .logo { flex: none; display: inline-flex; align-items: center; }
 .logo img { width: clamp(105px, 10vw, 155px); }
-.foot .logo img { background: #f8f4ef; border-radius: 5px; padding: 4px; }
 :root[data-theme="dark"] .logo img { background: transparent; filter: brightness(0) invert(.96); }
 .nav { margin-inline-start: auto; }
 .nav summary { display: none; }
@@ -78,13 +94,13 @@ img, video { display: block; max-width: 100%; height: auto; }
 .call-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 h1, h2, h3, h4 {
-  margin: 0 0 .5em; font-family: var(--heading); font-weight: 500;
-  line-height: 1.13; overflow-wrap: break-word;
+  margin: 0 0 .5em; font-family: var(--heading); font-weight: 600;
+  line-height: 1.1; overflow-wrap: break-word;
 }
-h1 { font-size: clamp(2.8rem, 5.9vw, 6.7rem); letter-spacing: -.046em; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 3.8vw, 4.25rem); letter-spacing: -.034em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 6rem); letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.5vw, 3.9rem); letter-spacing: -.02em; text-wrap: balance; }
 h3 { font-size: clamp(1.43rem, 2.2vw, 2.4rem); letter-spacing: -.025em; }
-[dir="rtl"] :is(h1, h2, h3, h4) { letter-spacing: 0; line-height: 1.43; }
+[dir="rtl"] :is(h1, h2, h3, h4) { letter-spacing: 0; line-height: 1.4; font-weight: 700; }
 [dir="rtl"] h1 { font-size: clamp(2.55rem, 5.4vw, 6rem); }
 p, li { max-width: 68ch; }
 p { margin: 0 0 1.1em; }
@@ -179,11 +195,12 @@ li + li { margin-top: .48em; }
 
 .band { padding: clamp(42px, 7vw, 108px) var(--gutter); background: var(--surface); }
 .band:nth-of-type(odd) { background: var(--paper); }
-.band.dark { background: var(--feature); color: var(--on-feature); }
+.band.dark { background: var(--deep); color: var(--on-deep); --focus: var(--deep-focus, var(--focus)); }
+.band.dark a.action { background: var(--on-deep); color: var(--deep); }
 .band.green, .band.day-facts { background: var(--green); }
 .band .inner { max-width: 1520px; margin-inline: auto; }
 .band .inner > div > :is(p, li) { max-width: 74ch; }
-.band video { width: min(100%, 720px); background: #171421; margin-block: 1rem; }
+.band video { width: min(100%, 720px); background: #342840; margin-block: 1rem; }
 .band img { max-height: 500px; object-fit: contain; }
 .intro { position: relative; isolation: isolate; overflow: hidden; }
 .intro .inner > div { max-width: 52%; }
@@ -203,6 +220,19 @@ li + li { margin-top: .48em; }
 .program-list > a:hover { background: var(--soft); }
 .program-list > a p { color: var(--muted); }
 .program-list > a article > span, .program-list > a article > div:last-child { font-weight: 650; text-decoration: underline; }
+.program-list > a article > span::after { content: " →"; display: inline-block; margin-inline-start: .3em; text-decoration: none; }
+[dir="rtl"] .program-list > a article > span::after { content: " ←"; }
+.program-list > a article > div:first-child { margin-bottom: .7rem; }
+.program-list > a article > div:first-child span {
+  display: inline-block; padding: .15rem .7rem; border: 1px solid var(--line); border-radius: 99px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); background: var(--surface);
+}
+.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0 32px; margin: 2rem 0 0; }
+.contact-list > div { padding: 1rem 0; border-top: 1px solid var(--line); }
+.contact-list dt { font-size: .8rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+[dir="rtl"] .contact-list dt { letter-spacing: 0; font-size: .9rem; }
+.contact-list dd { margin: .2rem 0 0; }
+.contact-list dd a { display: block; width: fit-content; min-height: 32px; font-weight: 600; }
 .profile-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 24px; margin-top: 2rem; }
 .profile-list a { display: block; font-weight: 600; text-decoration: none; }
 .profile-list a:hover { text-decoration: underline; }
@@ -214,18 +244,15 @@ li + li { margin-top: .48em; }
 .day-facts span { display: inline-block; margin-inline-end: .55rem; }
 .quote { font-family: var(--heading); font-size: clamp(1.85rem, 4.4vw, 4.5rem); line-height: 1.32; }
 .quote blockquote { margin: .2em 0; max-width: 31ch; }
-.foot { background: #253530; color: #f3f4eb; --focus: #a2eadc; padding: 52px var(--gutter); display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 30px; }
+.foot { background: var(--paper); color: var(--ink); border-top: 1px solid var(--line); padding: 52px var(--gutter); display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 30px; }
 .foot a { display: block; width: fit-content; margin: .3em 0; }
-.foot .legal { grid-column: 1/-1; border-top: 1px solid #ffffff45; padding-top: 1em; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-[data-theme="dark"] .foot { background: #171225; color: var(--ink); --focus: #e1c1f1; }
+.foot .legal { grid-column: 1/-1; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1em; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
 @media (max-width: 1120px) {
   .nav summary { display: list-item; cursor: pointer; font-weight: 620; padding: .55rem 0; }
-  .nav[open] > div { position: absolute; inset: 100% 0 auto; background: var(--paper); padding: 12px var(--gutter); display: grid; gap: 0; border-bottom: 1px solid var(--line); box-shadow: 0 10px 22px #0a0e1a22; }
+  .nav[open] > div { position: absolute; inset: 100% 0 auto; background: var(--paper); padding: 12px var(--gutter); display: grid; gap: 0; border-bottom: 1px solid var(--line); box-shadow: 0 10px 22px #34284022; }
   .nav:not([open]) > div { display: none; }
   .nav a { padding: .7rem 0; }
-  .nav .mobile-book { display: block; }
-  .bar > .button { display: none; }
 }
 @media (min-width: 1121px) { .nav:not([open]) > div { display: flex; } }
 @media (max-width: 760px) {
@@ -261,6 +288,12 @@ li + li { margin-top: .48em; }
   .hero.home::before { bottom: 19%; background-position: 72% 34%; }
   .hero.home::after { background: var(--hero-mobile-wash); }
   .signature-flow { height: 36%; }
+  /* Keep booking one tap away on phones */
+  .bar > .button {
+    position: fixed; z-index: 6; inset: auto 16px max(16px, env(safe-area-inset-bottom)); margin: 0;
+    min-height: 50px; font-size: .95rem; box-shadow: 0 8px 24px #34284040;
+  }
+  body { padding-bottom: 82px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
@@ -275,3 +308,78 @@ li + li { margin-top: .48em; }
   max-width: 70ch; margin: 0 0 1.1em;
   white-space: pre-line; overflow-wrap: anywhere; font: inherit;
 }
+
+/* ---------- Workshop gallery (homepage + Creative Activities) ----------
+   Real photos from FASLA sessions as an even 3 × 3 grid of portrait tiles
+   (2 across on phones, with the first photo full width). */
+.gallery { background: var(--paper); padding-block: clamp(64px, 8vw, 120px); }
+.gallery-wrap { max-width: 1520px; margin-inline: auto; padding-inline: var(--gutter); }
+.gal-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(30px, 5vw, 80px); align-items: end; margin-bottom: clamp(26px, 3.5vw, 48px); }
+.gal-head h2 { margin: 0; }
+.gal-head > p { margin: 0; color: var(--muted); }
+.gal-eyebrow {
+  margin: 0 0 1rem; display: flex; align-items: center; gap: .7rem; color: var(--muted);
+  font: 600 .72rem/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase;
+}
+.gal-eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--focus); transform: rotate(45deg); }
+[dir="rtl"] .gal-eyebrow { letter-spacing: 0; font-size: .85rem; }
+.gal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+.gal-grid figure { position: relative; margin: 0; overflow: hidden; border-radius: 14px; background: var(--soft); aspect-ratio: 4 / 5; }
+.gal-grid img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: var(--focus-x, 50%) 50%; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.gal-grid figure:hover img { scale: 1.03; }
+.gal-grid figcaption {
+  position: absolute; inset: auto 0 0; padding: 2.2rem .9rem .75rem; color: #fff;
+  font: 500 .82rem/1.35 var(--body);
+  background: linear-gradient(transparent, rgba(52, 40, 64, .72));
+}
+@media (max-width: 760px) {
+  .gal-head { grid-template-columns: minmax(0, 1fr); }
+  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gal-grid figure:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+}
+
+/* ---------- DBT Skills Group (Group Programs page) ----------
+   Facts as hairline label/value rows, the four skill areas as outlined tags,
+   and real session photos: one tall, two stacked. */
+.dbt { background: var(--green); padding-block: clamp(64px, 8vw, 120px); scroll-margin-top: 80px; }
+.dbt-wrap {
+  max-width: 1520px; margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start;
+}
+.dbt-copy h2 { margin-bottom: .25em; }
+.dbt-lede { font: 500 clamp(1.35rem, 2.3vw, 2.1rem)/1.3 var(--heading); color: var(--focus); margin-bottom: 1.2rem; }
+.dbt-copy > p { color: var(--muted); }
+.dbt-facts { list-style: none; margin: 1.6rem 0; padding: 0; border-top: 1px solid var(--line); }
+.dbt-facts li { max-width: none; margin: 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.dbt-facts span { font: 600 .72rem/1.6 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+[dir="rtl"] .dbt-facts span { letter-spacing: 0; font-size: .85rem; }
+.dbt-copy h3 { font-size: clamp(1.2rem, 1.6vw, 1.5rem); margin: 1.8rem 0 .8rem; }
+.dbt-modules { list-style: none; margin: 0 0 1.8rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.dbt-modules li { margin: 0; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-weight: 500; }
+.dbt-photos { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(10px, 1.2vw, 16px); }
+.dbt-photos figure { position: relative; margin: 0; overflow: hidden; border-radius: 14px; background: var(--soft); aspect-ratio: 4 / 3; }
+.dbt-photos figure:first-child { grid-row: span 2; aspect-ratio: auto; }
+.dbt-photos img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.dbt-photos figcaption {
+  position: absolute; inset: auto 0 0; padding: 2rem .9rem .7rem; color: #fff; font: 500 .82rem/1.35 var(--body);
+  background: linear-gradient(transparent, rgba(52, 40, 64, .72));
+}
+@media (max-width: 860px) {
+  .dbt-wrap { grid-template-columns: minmax(0, 1fr); }
+  .dbt-photos figure:first-child { aspect-ratio: 3 / 4; }
+}
+
+/* Gallery photos sit behind frosted glass. The glass clears when the pointer
+   rests on a photo, when it is tapped (the tile takes focus), or on keyboard focus.
+   Captions stay readable above the glass. */
+.gal-grid figure { isolation: isolate; cursor: pointer; outline: none; }
+.gal-grid figure::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: var(--glass-tint); -webkit-backdrop-filter: blur(7px) saturate(1.1); backdrop-filter: blur(7px) saturate(1.1);
+  transition: opacity .55s cubic-bezier(.2, .7, .2, 1);
+}
+.gal-grid figcaption { z-index: 2; }
+.gal-grid figure:hover::after, .gal-grid figure:focus-within::after, .gal-grid figure:focus::after { opacity: 0; }
+.gal-grid figure:focus-visible { box-shadow: 0 0 0 3px var(--focus); }
+:root { --glass-tint: rgba(251, 248, 246, .14); }
+:root[data-theme="dark"] { --glass-tint: rgba(42, 34, 54, .16); }

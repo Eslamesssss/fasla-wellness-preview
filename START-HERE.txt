@@ -1,0 +1,37 @@
+﻿FASLA WELLNESS / معاينة فصلة
+
+Extract the ZIP and open index.html in Edge or Chrome. English is the
+primary language. Use the language switch for Arabic, or open index-ar.html
+directly. Keep the HTML files and the assets folder together. The circle
+next to the language control switches between light and dark. The preview
+starts with the device setting.
+
+افتح index.html للنسخة الإنجليزية في Edge أو Chrome. للنسخة العربية اضغط زر اللغة.
+فك ضغط المجلد أولًا، واترك مجلد assets بجوار الصفحات. زر الدائرة بجوار اللغة
+يبدّل بين الوضع الفاتح والداكن. عند فتح المعاينة لأول مرة، يتبع الوضع إعداد الجهاز.
+
+The preview includes 22 public pages in both languages. Booking,
+applications, enrolment and inquiries start on the corresponding pages
+and continue by WhatsApp, phone, or email where offered. WhatsApp opens a
+draft for the visitor to review and send. There is no booking engine
+connected, and no requests were submitted during testing.
+
+Six illustrative banner photos were generated for the preview. They show
+fictional contemporary Egyptian participants in Cairo and on the Red Sea.
+The supplied FASLA logotype and original team photographs are used where
+the pages identify actual staff. The Day Program image uses the original
+facility photo with its overlaid promotional text removed. Banners use
+the same framing in both themes. Original video caption availability
+varies by page.
+
+The homepage uses the same full-width photograph, framing and animated
+ribbon in both modes. Light mode changes the color treatment of that
+photograph. Typography, spacing, content and motion are shared sitewide.
+
+The visual direction follows the supplied brand kit and prior V4
+description. The original V4 HTML was unavailable. The Ahmed Raafat
+gallery image and one decorative source background returned HTTP 404
+during the migration and are omitted.
+
+Official site: https://faslawell.com/
+

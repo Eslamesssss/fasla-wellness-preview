@@ -1,5 +1,6 @@
 ﻿(() => {
-  const system = matchMedia('(prefers-color-scheme: dark)');
+  // Light is the default for every visitor. Dark is used only when the visitor
+  // picks it with the switch (remembered) or a link carries ?theme=dark.
   const requested = new URLSearchParams(location.search).get('theme');
   const isTheme = value => value === 'light' || value === 'dark';
   let saved;
@@ -7,9 +8,16 @@
   let selected = isTheme(requested) ? requested : isTheme(saved) ? saved : null;
 
   function apply() {
-    const mode = selected ?? (system.matches ? 'dark' : 'light');
+    const mode = selected ?? 'light';
     document.documentElement.dataset.theme = mode;
-    document.querySelector('.theme-switch')?.setAttribute('aria-pressed', String(mode === 'dark'));
+    const sw = document.querySelector('.theme-switch');
+    if (sw) {
+      const ar = document.documentElement.lang === 'ar';
+      const label = mode === 'dark' ? (ar ? 'الوضع الفاتح' : 'Light mode') : (ar ? 'الوضع الداكن' : 'Dark mode');
+      sw.setAttribute('aria-pressed', String(mode === 'dark'));
+      sw.setAttribute('aria-label', label);
+      sw.setAttribute('title', label);
+    }
   }
 
   function localLinks() {
@@ -23,7 +31,6 @@
   }
 
   apply();
-  system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
     apply();
     localLinks();

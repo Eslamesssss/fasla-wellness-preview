@@ -12,4 +12,3 @@ document.addEventListener('keydown', (event) => {
     nav.querySelector('summary').focus();
   }
 });
-

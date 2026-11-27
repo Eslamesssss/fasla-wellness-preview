@@ -1,0 +1,215 @@
+FASLA preview: design fixes (2026-11-27)
+Based on FASLA-Refined-Preview.zip. The original zip is unchanged.
+
+1. Booking on phones: "Book a session" stays visible in the header up to tablet
+   width. On phones (690px and narrower) it is a button fixed to the bottom of the screen.
+   The duplicate entry inside the menu is hidden.
+2. Events (index / index-ar): removed the July/August 2026 dates and the
+   "Past events" line. It now says the next retreat dates are coming soon.
+3. Lower homepage in light mode: the quote and "Ready to take the first
+   step?" sections now use deep plum (#3b2f4c) instead of the same pale green as
+   Events. Dark mode is unchanged.
+4. Program cards: every card has a pill tag. The link wording is consistent and
+   ends with an arrow. Arabic cards now have tags and clean titles.
+   Text fixes: "A space to pause, understand and move forward",
+   "Contact us now".
+5. Contact (EN/AR): the WhatsApp/call buttons and a labelled list (phone, WhatsApp,
+   email, Instagram, address, hours) come first. Emoji removed.
+   Staff profiles (24 pages): the button now reads "Book a session with <first name>".
+   Removed the repeated name lines (AbdullahBardisy-ar, ahmedraafat1-ar). Added the
+   missing button on manrabd and manrabd-ar, and fixed the alt text on manrabd-ar
+   (منى -> منار).
+
+Homepage rebuild (index.html / index-ar.html, assets/home.css, assets/home.js)
+- Portal hero: two Midnight panels part on scroll to reveal the hero photo. The
+  FASLA wordmark starts split ("FAS" | "LA") over the panel seam and gathers
+  as you scroll, growing while its tracking tightens.
+  A teal and a plum diamond travel to opposite corners. Everything is tied to
+  scroll position, so it closes again when you scroll back up.
+- Pause statement: the existing intro text as a large statement with "feeling
+  heard" in plum, the FASLA comma mark (redrawn as SVG from the logo), and a
+  circular photo that drifts as you scroll. The mark's four strokes follow the
+  mouse at different depths. On touch screens they follow the scroll instead.
+- Programs: the five program cards side by side in a carousel that scrolls
+  sideways. The card in the centre is the selected one and is shown larger.
+  Arrow buttons, dots, the arrow keys (mirrored in Arabic) and mouse dragging
+  all work, and a click on a side card brings it to the centre.
+- Team: all 12 facilitators as ruled rows linking to their profiles.
+- Events: a table that shows the July retreat as past and the next retreat as
+  "to be announced". Quote band kept.
+- Close: call to action, a ruled strip, and a full-width FASLA wordmark that
+  runs off the bottom edge of the page.
+- With reduced motion, or without JavaScript, the page shows its finished state
+  with no animation.
+
+Type and motion refinements
+- English type: Fraunces (soft serif with optical sizes) for headings and IBM Plex
+  Sans for text. Arabic type: Amiri for headings and IBM Plex Sans Arabic for text.
+  IBM Plex Sans and IBM Plex Sans Arabic are the Latin and Arabic halves of one
+  family, so both languages read as one system. Arabic text is ~6% larger with a
+  1.8 line height. The FASLA wordmark stays in Playfair to match the logo.
+  The four fonts load from Google Fonts on all 44 pages. The bundled
+  Inter/Playfair/Noto files remain as offline fallbacks.
+- The hero wordmark now animates with transform only, one letter at a time, so
+  scrolling never re-lays out text. The look is the same and it runs smoother on
+  phones.
+- The comma mark writes itself the first time it comes into view: diamond, ف
+  loop, teal wave, lower stroke, then the comma.
+
+Softer palette and a site-wide mark
+- Colours are much softer in both themes. Light: warm cream grounds, slate ink
+  (#34404a) instead of near-black, a dusty violet for buttons, and the quote band
+  in pale lavender instead of deep plum. Dark: blue-slate grounds instead of navy/black.
+  The hero panels went from near-black to soft slate. All text still passes
+  WCAG AA contrast.
+- Footer: the dark green block is gone. It now sits on the page's own soft ground
+  with a hairline above it.
+- The comma mark is now on every page (added by site.js): large and very faint
+  (13% light / 10% dark), fixed beside the content. It follows the mouse, with
+  each stroke at its own depth. On touch screens it drifts with the scroll instead.
+  It ignores clicks, and its blend mode only tints what is beneath it, so nothing
+  under it is hidden. It writes itself once on each page load. With reduced
+  motion it stays still.
+
+Light opening and the comma
+- In the light theme the homepage opening is now light too: cream panels, the
+  photo lightened (brightness up, saturation and contrast down) under a cream
+  wash, and slate type and a violet button. The dark theme keeps the soft slate
+  opening.
+- The site-wide mark is now a plain comma (,), the literal meaning of "fasla". It
+  follows the mouse and tilts, and its tail swings from the dot like a pendulum.
+  On each page load the dot appears first and the tail grows from it. It still
+  ignores clicks and only tints what is beneath it.
+
+Brand palette (supersedes the colour notes above)
+- The site now uses the updated brand palette: Serene Mint #BCDEDD, Healing Teal
+  #8AB9BF, Warm Plum #805489, Deep Violet #564A70 and Midnight #342840, on the kit's
+  warm blush ground (#F6F1EF).
+  Light: Midnight text, Deep Violet buttons, Warm Plum highlights. Small teal labels
+  use a deepened Healing Teal (#44747A) so they stay readable. The quote band is
+  pale lavender.
+  Dark: Midnight-violet grounds (#2A2236), Serene Mint buttons and labels.
+  All text passes WCAG AA in both themes.
+- The moving comma mark is removed from the whole site.
+
+Real workshop photos
+- Nine real FASLA photos added as assets/ws-*.jpg (a tenth, near-duplicate shot
+  was left out).
+- They replace generated images in these places:
+  About opening -> clay studio session; Creative Activities opening and homepage
+  card -> pottery wheel; Group Programs opening and homepage card -> terrace
+  workshop; Kids Program opening and homepage card -> outdoor family day;
+  homepage pause-statement circle -> soft-clay hands.
+  Still generated: the homepage portal photo and the Contact opening.
+- New "From our workshops / من ورشنا" gallery (3 × 3 portrait tiles with captions,
+  2 across on phones) on the homepage (after Programs) and at the end of the
+  Creative Activities page, in English and Arabic.
+- Before launch, confirm everyone shown, including any children at the family day,
+  agreed to appear on the website.
+
+DBT Skills Group
+- New "When emotions take over" section on the Group Programs page (EN + AR, #dbt),
+  right after the opening. It covers: 3 months, in person or online, flexible
+  booking, facilitators Dr. Karim Farah and Mariam Alewa (linked to her profile),
+  the four DBT skill areas, a WhatsApp "message us for details" button with a
+  pre-filled message, and Call. Photos (assets/dbt-*.jpg): Karim at the
+  wise-mind whiteboard, the painting session, and the find-the-differences
+  attention exercise.
+- New sixth card in the homepage programs carousel linking to that section.
+- Her name is now spelled "Mariam Elewa" across the site (as confirmed by the
+  client), including her profile page. The page address stays mariamalewa.html.
+- To confirm: "In person, or online" is inferred from the session photos plus
+  the poster's "Available online".
+
+IQ Test
+- New pages iq-test.html / iq-test-ar.html, built from the client's post: an
+  opening with the puzzle-cube image (assets/iq-cube.webp), "Everyone has
+  different abilities" (how you think, memory, problem-solving), and a booking
+  section with a pre-filled WhatsApp message, Call, and the number shown as text.
+- New seventh card "IQ Test" in the homepage programs carousel.
+
+Closing banner
+- The giant cropped FASLA wordmark at the bottom of both homepages is replaced
+  by the brand banner "Pause . Reflect & Continue — the story is not over yet"
+  (assets/footer-banner.webp), edge to edge above the footer. On phones it is
+  cropped around the message so the words stay legible.
+
+Friendlier type (supersedes the Fraunces / Amiri notes above)
+- Headings in both languages now use Readex Pro, one family for Latin and Arabic
+  with soft terminals. It is warm and approachable and matches the brand's
+  colloquial voice and its recent posters. Text stays IBM Plex Sans / IBM Plex
+  Sans Arabic. The FASLA wordmark keeps its Playfair serif, so the logo is the one
+  elegant note on the page. Heading sizes are a touch smaller, because Readex is
+  wider.
+
+Arabic voice, type and interaction
+- All Arabic text on the 23 Arabic pages is rewritten in clean Egyptian
+  colloquial: about 200 strings, plus the homepage, gallery and DBT copy in the
+  page generator. The brand is always "فصلة" (no more "فاسلا", "FASLA" or
+  "فاصلة" in Arabic text). Leftover "***" and "**" markers are removed, and
+  منى → منار and ياسميني → ياسمين are fixed.
+- Arabic type: Rubik for headings and text. It has soft rounded corners and
+  bolder headings (700). English headings are bolder too (600, Readex Pro).
+- About page: the team photo grid now has a heading: "وشوش فريق فصلة" /
+  "The faces behind FASLA" (it said "معرض جديد" in Arabic and had none in English).
+- Programs carousel: it loops endlessly in both directions (the cards are cloned
+  on each side and it re-centres silently). It also moves forward by itself every
+  4.5 s, pausing on hover, focus, touch, drag, wheel and buttons, when off screen,
+  and fully under reduced motion.
+- Arabic wording: "الميسّرين" is now "الأخصائيين" (About, homepage team text,
+  Individual Sessions), "بإرشاد ميسّر/ميسّرين" is now "تحت إشراف أخصائي/أخصائيين", and the DBT
+  label is "تحت إشراف" ("Led by" in English).
+- "Real moments" gallery: photos sit behind a light frosted glass (7px blur, softer
+  tint), and the glass clears
+  on hover, tap or keyboard focus. Captions stay readable on top.
+
+Logo assembly in the opening
+- The split FASLA wordmark is replaced by the designer's own logo SVG
+  (assets/fasla-logo.svg keeps the original file), built part by part.
+  When the portal is closed the parts are scattered: the diamond turned and lifted,
+  the ف loop tilted away, the teal wave stretched wide across the panel seam, the
+  lower stroke and the comma pushed apart, and the FASLA letters split
+  "FAS | LA" and spread. As the portal opens they return home and the logo
+  assembles, with "wellness" fading in last. Scrolling back up takes it apart
+  again. Transform-only. Light and dark colour sets keep it readable over the
+  photo. With reduced motion it shows assembled.
+
+Logo timing and defaults
+- Logo parts now start in the four corners of the opening (diamond top-left,
+  ف loop top-right, lower stroke bottom-left, comma bottom-right). FAS and LA wait
+  at the side edges and the wave is stretched across the seam. Distances are
+  measured for each screen size, so it works the same on phones.
+- The parts are invisible at the start and there is no stretching. Each part
+  fades in out of nothing as it travels from its corner to its place (fully
+  visible by about 60% of the assembly), and the teal wave drops gently into place.
+- Calm pace: the logo is fully assembled within the first 55% of the opening's
+  scroll (about 1150px on a laptop). The panels open, the copy comes in, and then
+  the opening stays pinned for a short hold (about 400px of scrolling) so the
+  finished logo is seen in full before the page moves on.
+- Light mode is now the default for every visitor (it no longer follows the
+  device). Dark is used only when chosen with the switch, which is remembered.
+  The switch's label now says what it will do ("Dark mode" / "Light mode").
+  English (index.html) remains the default page.
+- CSS/JS links carry a version number (?v=…) so browsers always load the latest
+  files instead of an old cached copy.
+
+Pause-statement photo
+- The faded half-circle cut off at the screen edge is replaced by a full-strength
+  photo in an arch frame beside the text, with a thin offset arch outline behind
+  it and a gentle parallax on scroll. On phones it sits under the text.
+- The photo is now the client's group-session image (assets/fold-group-session.webp):
+  three women talking and laughing around a table, which matches the "feeling
+  heard" message. The arch is wider (6:5) with a softer elliptical top so all
+  three people and the table stay in frame. It has descriptive alt text in both languages.
+
+Team section redesign (homepage)
+- The ruled list of names is replaced by portrait cards: each person's
+  photo (from their own profile page), name, and "Video intro" / "Profile" link,
+  4 across on desktop, 3 on tablet, 2 on phones. Photos are slightly muted and
+  come to full colour on hover. Ahmed Raafat has no photo, so his card shows his
+  initials on a soft brand background until one is supplied.
+
+Still needs input from the client:
+- Staff roles and specialities for the profile pages (not in the source).
+- activities.html / activities-ar.html: the opening section has a "...." placeholder paragraph.
+- dayprogram pages still use emoji in "How It Works".
